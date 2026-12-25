@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Haater Lekha</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Write a letter by hand in Bangla, English, Malay, French, Spanish, Hindi or Mandarin. A neural network in your browser reads it and shows how it decided.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c98a45'/%3E%3Crect x='4' y='4' width='24' height='24' rx='2' fill='%2320302c'/%3E%3Cpath d='M8 12h16M11 12q0 10 6 8t2-8M20 12v11' stroke='%23fff' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="top"><div class="wrap">
+  <header><h1>Haater Lekha <span lang="bn">হাতের লেখা</span></h1><p id="intro">Write one Bangla letter or digit on the slate. A neural network reads it, here on your device.</p></header>
+  <nav id="langs" aria-label="Language"></nav>
+  <div class="desk">
+    <div class="slate">
+      <canvas id="pad" width="900" height="900" role="img" aria-label="Slate to write on"></canvas>
+      <p id="hint">Write here</p>
+    </div>
+    <div class="read">
+      <div id="ask" hidden><p>Write this one</p><b id="want"></b><p id="mark" role="status"></p></div>
+      <div class="answer"><p id="say" role="status">Waiting for your writing</p><b id="best">?</b></div>
+      <ol id="rank" aria-label="Best guesses"></ol>
+    </div>
+    <div class="tools">
+      <button id="undo" type="button">Undo</button><button id="wipe" type="button">Wipe the slate</button><button id="other" type="button">Someone else’s writing</button>
+      <button id="game" type="button" aria-pressed="false">Practise</button>
+      <label for="kind" id="kindbox">Look for <select id="kind"><option value="all">Letters and digits</option><option value="letters">Letters only</option><option value="digits">Digits only</option></select></label>
+      <label class="tick" id="tracebox" hidden><input type="checkbox" id="trace" checked> Show the letter to trace</label>
+    </div>
+  </div>
+</div></section>
+
+<section class="inside"><div class="wrap">
+  <h2>How it decided</h2>
+  <p>The picture passes through three groups of filters. Each small square is one filter’s answer: bright where it found what it looks for. Tap a square to see it larger.</p>
+  <div class="flow">
+    <figure><figcaption><b>Your writing</b> Shrunk to 32 × 32 points</figcaption><canvas id="tiny" width="32" height="32"></canvas></figure>
+    <figure><figcaption><b>Group 1: edges</b> 24 filters see small strokes</figcaption><div class="maps" id="m0"></div></figure>
+    <figure><figcaption><b>Group 2: curves and corners</b> 48 filters join the strokes</figcaption><div class="maps" id="m1"></div></figure>
+    <figure><figcaption><b>Group 3: <span id="glist">parts of letters</span></b> 96 filters see larger pieces</figcaption><div class="maps" id="m2"></div></figure>
+  </div>
+  <div class="pair">
+    <figure><figcaption><b id="bigname">Filter 1 of group 1</b> <span id="bigsay"></span></figcaption><canvas id="big" width="32" height="32"></canvas></figure>
+    <figure><figcaption><b>Which ink mattered</b> <span id="heatsay">The page covers a piece of the writing, asks again, and notes how much surer the network was before.</span></figcaption><canvas id="heat" width="320" height="320"></canvas><button id="cover" type="button">Cover it piece by piece</button></figure>
+  </div>
+</div></section>
+
+<section class="score"><div class="wrap">
+  <h2>How well does it read?</h2>
+  <p id="lead"></p>
+  <div class="tests" id="tests"></div>
+  <div class="pair">
+    <div><h3>What it mixes up most</h3><p id="mixnote">The number is how often the first was read as the second.</p><ul id="mix"></ul></div>
+    <div><h3>What it cannot do</h3><ul class="plain" id="limits"></ul></div>
+  </div>
+</div></section>
+<footer><div class="wrap"><p>Made by Md Habibul Bashar. <a href="https://github.com/panda6999/haater-lekha">Code</a> · <a href="https://panda6999.github.io/monpura/">Monpura</a> · <a href="https://panda6999.github.io/cpu-theatre/">CPU Theatre</a></p><p id="thanks"></p></div></footer>
+<script src="net.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
