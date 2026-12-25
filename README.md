@@ -2,7 +2,7 @@
 
 **Write a letter by hand in seven languages. A small neural network reads it in your browser and shows how it decided.**
 
-[**Open Haater Lekha**](https://panda6999.github.io/haater-lekha/)
+[**Open Haater Lekha**](https://habibulbashar-dev.github.io/haater-lekha/)
 
 ![A Bangla letter written on a slate, with the network's five best guesses beside it](docs/preview.png)
 
@@ -119,4 +119,4 @@ python evaluate_more.py latin latin.npz latin-pen.npz
 
 `docs/data/` and `tests/check.json` contain small pictures from BanglaLekha-Isolated, EMNIST, the Devanagari dataset and the Traditional Chinese dataset, resized to 32 × 32. Those pictures keep the terms above.
 
-The code is under the MIT License. Made by [Md Habibul Bashar](https://panda6999.github.io/).
+The code is under the MIT License. Made by [Md Habibul Bashar](https://habibulbashar-dev.github.io/).
